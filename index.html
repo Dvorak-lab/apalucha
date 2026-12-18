@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apalucha 2027</title>
+<meta name="claude:search" content="Odpočet do víkendového výletu tátů s dětmi na zasněženou chalupu, s živě běžícími dny, hodinami, minutami a sekundami. Na stránce sněží a před chalupou se občas koulují děti. Je tu odklikávací seznam věcí s sebou a zimní hra Koulovačka, ve které trefujete tátovy sněhovými koulemi. Tmavě zelená zimní stránka s ilustrací chalupy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1E3A2F;--deep:#163026;--box:#2F5A48;--line:#3F6B58;--ink:#FFFFFF;--soft:#CFDDD5;--accent:#F2B33D;--on:#1E3A2F;--snow:#F4F2EA;--wood:#A2602F;--dark:#5E3418;--red:#E8705A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4.5vw,40px)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px;position:relative}
+.lead{color:var(--soft);margin:8px 0 22px;max-width:640px}
+button{font:600 16px Nunito,sans-serif;border:0;border-radius:999px;cursor:pointer;min-height:44px;padding:0 20px;background:var(--accent);color:var(--on)}
+button.ghost{background:transparent;color:var(--soft);box-shadow:inset 0 0 0 2px var(--line)}
+button:focus-visible,input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+section{padding:48px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;padding:40px 0 20px;overflow:hidden}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+.kick{color:var(--soft);font-size:18px;margin-bottom:10px}
+h1{font-size:clamp(40px,7vw,64px)}
+.where{color:var(--soft);margin:12px 0 24px;font-size:18px}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px}
+.clock div{background:var(--box);border-radius:18px;padding:14px 6px 10px;text-align:center}
+.clock .num{font-size:clamp(30px,6vw,48px);font-variant-numeric:tabular-nums}
+.clock .num.big{color:var(--accent)}
+.clock span{display:block;color:var(--soft);font-size:14px;margin-top:4px}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px;margin-top:12px}
+.days div{border-radius:14px;padding:10px;text-align:center;background:var(--deep);color:var(--soft)}
+.days b{display:block;color:var(--ink);font:600 20px Fredoka,sans-serif}
+.days .on{background:var(--accent);color:var(--on)}.days .on b{color:var(--on)}
+.quip{margin-top:20px;font:600 22px Fredoka,sans-serif;color:var(--accent)}
+.scene{width:100%;display:block}
+.puff{animation:rise 4s ease-in-out infinite}
+.puff:nth-of-type(2){animation-delay:1.3s}.puff:nth-of-type(3){animation-delay:2.6s}
+@keyframes rise{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-3px);opacity:.7}}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.jump a{color:var(--ink);background:var(--deep);border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:600}
+.jump a:hover{background:var(--box)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.scene{order:-1;max-width:460px;margin:0 auto}.hero{padding-top:16px}}
+</style>
+<header class="hero">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="kick" id="kick">Do Apaluchy zbývá</div>
+      <h1>Apalucha 2027</h1>
+      <div class="where">8.–10. ledna 2027 · chalupa Hracholusky · tátové a děti</div>
+      <div class="clock" id="clock">
+        <div><div class="num big" id="d">–</div><span id="dl">dní</span></div>
+        <div><div class="num" id="h">–</div><span>hodin</span></div>
+        <div><div class="num" id="m">–</div><span>minut</span></div>
+        <div><div class="num" id="s">–</div><span>sekund</span></div>
+      </div>
+      <div class="days" id="days"><div class="on">pátek<b>8. 1.</b></div><div>sobota<b>9. 1.</b></div><div>neděle<b>10. 1.</b></div></div>
+      <div class="quip" id="quip"></div>
+      <nav class="jump"><a href="#sbalit">Co si sbalit</a><a href="#program">Program</a><a href="#hra">Koulovačka</a></nav>
+    </div>
+    <svg class="scene" id="scene" viewBox="0 0 200 112" role="img" aria-label="Zasněžená chalupa s kouřícím komínem, před kterou se občas koulují děti">
+      <path d="M8 92 L20 58 L32 92 Z M12 78 L20 50 L28 78 Z" fill="#2F5A48"/>
+      <path d="M168 92 L181 54 L194 92 Z M172 76 L181 46 L190 76 Z" fill="#2F5A48"/>
+      <g transform="translate(50,7)">
+        <g id="smoke" fill="var(--snow)"><circle class="puff" cx="69" cy="17" r="5"/><circle class="puff" cx="77" cy="9" r="4"/><circle class="puff" cx="86" cy="4" r="3.5"/></g>
+        <rect x="63" y="20" width="11" height="22" fill="var(--dark)"/>
+        <rect x="16" y="46" width="68" height="40" fill="var(--wood)"/>
+        <path d="M8 50 L50 18 L92 50 Z" fill="var(--snow)"/>
+        <rect id="win" x="26" y="56" width="18" height="14" rx="2" fill="var(--dark)"/>
+        <rect x="56" y="60" width="16" height="26" rx="2" fill="var(--dark)"/>
+      </g>
+      <path d="M0 90 Q50 82 100 88 T200 86 V112 H0 Z" fill="var(--snow)"/>
+      <g id="kids"></g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.pack{background:var(--deep)}
+.progress{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.bar{flex:1 1 220px;height:12px;background:var(--box);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s}
+.count{font:600 20px Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.group{background:var(--bg);border-radius:18px;padding:18px 18px 10px}
+.group h3{font:600 20px Fredoka,sans-serif;margin:0 0 8px}
+.group label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer;border-top:1px solid #ffffff14}
+.group label:first-of-type{border-top:0}
+.group input{position:absolute;opacity:0;width:1px;height:1px}
+.group input+span{flex:none;width:24px;height:24px;border-radius:7px;box-shadow:inset 0 0 0 2px var(--soft);margin-top:1px;display:grid;place-items:center}
+.group input:checked+span{background:var(--accent);box-shadow:none}
+.group input:checked+span::after{content:"";width:12px;height:7px;border:3px solid var(--on);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.group input:checked~em{color:var(--soft);text-decoration:line-through}
+.group em{font-style:normal}
+.group small{display:block;color:var(--soft);font-size:14px}
+.packfoot{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--soft);font-size:15px}
+</style>
+<section class="pack" id="sbalit">
+  <div class="wrap">
+    <h2>Co si sbalit</h2>
+    <p class="lead">Odškrtávej, co už máš v tašce. Seznam si pamatuje tvůj telefon, každý má svůj.</p>
+    <div class="progress"><div class="bar"><i id="pbar"></i></div><div class="count" id="pcount">0 z 0 sbaleno</div></div>
+    <div class="groups" id="groups"></div>
+    <div class="packfoot"><button class="ghost" id="reset">Začít znovu</button><span id="resetnote"></span></div>
+  </div>
+</section>
+
+<style>
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.night{background:#0F1E18;border-radius:22px;padding:26px;position:relative;overflow:hidden}
+.night h3{font:600 26px Fredoka,sans-serif;margin:0 0 6px;color:var(--accent)}
+.night p{margin:0;color:var(--soft)}
+.beam{position:absolute;right:-30px;top:-20px;width:180px;height:180px;background:radial-gradient(circle,#F2B33D55,transparent 65%);border-radius:50%}
+@media(max-width:760px){.prog{grid-template-columns:1fr}}
+</style>
+<section id="program">
+  <div class="wrap prog">
+    <div>
+      <h2>Program</h2>
+      <p class="lead">Zbytek programu se ještě chystá a přibude sem, až bude jasný. Jedna věc už je ale jistá.</p>
+    </div>
+    <div class="night">
+      <div class="beam"></div>
+      <h3>Večerní bojovka</h3>
+      <p>Až se setmí, vyrážíme ven. Dětem i sobě sbalte čelovku s nabitými bateriemi a teplé oblečení.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.game{background:var(--deep)}
+.hud{display:flex;justify-content:space-between;gap:12px;font:600 20px Fredoka,sans-serif;margin-bottom:10px;font-variant-numeric:tabular-nums}
+.hud span{color:var(--soft);font-family:Nunito,sans-serif;font-size:15px;font-weight:600}
+.stage{position:relative;border-radius:20px;overflow:hidden;background:#24473A}
+#game{display:block;width:100%;touch-action:manipulation;cursor:crosshair}
+.over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:20px;background:#163026d9}
+.over[hidden]{display:none}
+.over h3{font:600 30px Fredoka,sans-serif;margin:0}
+.over p{margin:0;color:var(--soft);max-width:420px}
+</style>
+<section class="game" id="hra">
+  <div class="wrap">
+    <h2>Koulovačka</h2>
+    <p class="lead">Za kopci sněhu vykukují tátové. Trefuj je koulí, ale děti šetři, za ty body ubývají. Máš 30 sekund.</p>
+    <div class="hud"><div>Body: <b id="score">0</b></div><div><span>Rekord <b id="best">0</b> · </span><b id="time">30</b> s</div></div>
+    <div class="stage">
+      <canvas id="game" aria-label="Hrací plocha Koulovačky"></canvas>
+      <div class="over" id="over"><h3 id="otitle">Připraven?</h3><p id="otext">Klepni na tátu, který vykoukne ze sněhu.</p><button id="start">Hrát</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding:28px 0 40px;color:var(--soft);font-size:15px;text-align:center}
+</style>
+<footer>Apalucha 2027 · Dadventure · uvidíme se na chalupě</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = { get(k, f) { try { const v = localStorage.getItem(k); return v == null ? f : JSON.parse(v); } catch (e) { return f; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+// ---------- Countdown (Prague time) ----------
+const START = Date.UTC(2027, 0, 7, 23, 0, 0), END = Date.UTC(2027, 0, 10, 23, 0, 0), DAY = 864e5;
+const plural = (n, one, few, many) => n === 1 ? one : n >= 2 && n <= 4 ? few : many;
+const quipFor = d => d >= 30 ? "Zatím jen v kalendáři" : d >= 15 ? "Tátové v pohotovosti" : d >= 8 ? "Shánějte spacáky" : d >= 3 ? "Pivo do chladu!" : d === 2 ? "Pozítří vyrážíme!" : "Zítra! Sbal děti.";
+const TRIP = ["Máma má volno!", "Kdo dnes vaří?", "Úklid a hurá domů"];
+const pad = n => String(n).padStart(2, "0");
+function tick() {
+  const now = Date.now(), boxes = [...$("days").children], puffs = [...$("smoke").children];
+  if (now < START) {
+    const left = START - now, d = Math.floor(left / DAY), dd = Math.ceil(left / DAY);
+    $("d").textContent = d; $("dl").textContent = plural(d, "den", "dny", "dní");
+    $("h").textContent = pad(Math.floor(left / 36e5) % 24); $("m").textContent = pad(Math.floor(left / 6e4) % 60); $("s").textContent = pad(Math.floor(left / 1e3) % 60);
+    $("quip").textContent = quipFor(dd);
+    const n = dd >= 15 ? 1 : dd >= 8 ? 2 : 3;
+    puffs.forEach((c, i) => c.style.display = i < n ? "" : "none");
+    $("win").setAttribute("fill", dd <= 7 ? "var(--accent)" : "var(--dark)");
+  } else if (now < END) {
+    const i = Math.min(2, Math.floor((now - START) / DAY));
+    $("kick").textContent = "Právě probíhá"; $("clock").hidden = true;
+    $("quip").textContent = "Den " + (i + 1) + " ze 3 · " + TRIP[i];
+    $("win").setAttribute("fill", "var(--accent)");
+    boxes.forEach((b, k) => b.classList.toggle("on", k === i));
+  } else {
+    $("kick").textContent = "Je to za námi"; $("clock").hidden = true;
+    $("quip").textContent = "Díky, tátové! Kdy bude další?";
+    boxes.forEach(b => b.classList.remove("on"));
+    puffs.forEach(c => c.style.display = "none");
+  }
+}
+tick(); setInterval(tick, 1000);
+
+// ---------- Falling snow ----------
+const sc = $("snow"), sx = sc.getContext("2d");
+let flakes = [], sw = 0, sh = 0;
+function sizeSnow() {
+  const r = sc.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+  sw = r.width; sh = r.height; sc.width = sw * dpr; sc.height = sh * dpr; sx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = Math.min(140, Math.round(sw * sh / 9000));
+  flakes = Array.from({ length: n }, () => ({ x: Math.random() * sw, y: Math.random() * sh, r: 1 + Math.random() * 2.4, v: 18 + Math.random() * 30, p: Math.random() * 6 }));
+}
+new ResizeObserver(sizeSnow).observe(sc);
+let lastSnow = performance.now();
+function snowFrame(t) {
+  const dt = Math.min(0.05, (t - lastSnow) / 1000); lastSnow = t;
+  sx.clearRect(0, 0, sw, sh); sx.fillStyle = "rgba(255,255,255,.8)";
+  for (const f of flakes) {
+    f.y += f.v * dt; f.x += Math.sin(t / 1300 + f.p) * 12 * dt;
+    if (f.y > sh + 4) { f.y = -4; f.x = Math.random() * sw; }
+    sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 7); sx.fill();
+  }
+  requestAnimationFrame(snowFrame);
+}
+if (!calm) requestAnimationFrame(snowFrame);
+
+// ---------- Kids having a snowball fight in front of the cottage ----------
+const NS = "http://www.w3.org/2000/svg", kidsG = $("kids");
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent?.append(e); return e; };
+function makeKid(jacket, hat) {
+  const g = el("g", {}, kidsG), inner = el("g", {}, g);
+  const l1 = el("rect", { x: -2.6, y: -5, width: 2, height: 5, rx: 1, fill: "#2B3A4A" }, inner), l2 = el("rect", { x: 0.6, y: -5, width: 2, height: 5, rx: 1, fill: "#2B3A4A" }, inner);
+  el("rect", { x: -3.6, y: -11.5, width: 7.2, height: 7.5, rx: 2.2, fill: jacket }, inner);
+  const arm = el("rect", { x: 0, y: -0.8, width: 4.5, height: 1.8, rx: 0.9, fill: jacket, transform: "translate(1.5,-9.5) rotate(40)" }, inner);
+  el("circle", { cx: 0, cy: -14.2, r: 3.1, fill: "#F1C9A5" }, inner);
+  el("path", { d: "M-3.3 -14.6 Q0 -20.5 3.3 -14.6 Z", fill: hat }, inner);
+  el("circle", { cx: 0, cy: -19, r: 1.2, fill: "#fff" }, inner);
+  return { g, inner, l1, l2, arm, x: 0, face: 1 };
+}
+const kidA = makeKid("#E8705A", "#F2B33D"), kidB = makeKid("#4A90C8", "#E8705A");
+const ball = el("circle", { r: 1.6, fill: "#fff", opacity: 0 }, kidsG), splat = el("circle", { r: 3, fill: "#fff", opacity: 0 }, kidsG);
+const GROUND = 104;
+function place(k, x, face, run, t) {
+  k.x = x; k.face = face;
+  k.g.setAttribute("transform", "translate(" + x.toFixed(1) + "," + GROUND + ") scale(" + face + ",1)");
+  const sw = run ? Math.sin(t * 18) * 28 : 0;
+  k.l1.setAttribute("transform", "rotate(" + sw + " -1.6 -5)"); k.l2.setAttribute("transform", "rotate(" + (-sw) + " 1.6 -5)");
+}
+let ep = null;
+function newEpisode(t) { ep = { t0: t, throws: 3 + Math.floor(Math.random() * 3), aX: 28 + Math.random() * 18, bX: 150 + Math.random() * 22 }; }
+let next = performance.now() + 1500;
+kidA.g.style.display = kidB.g.style.display = "none";
+function kidFrame(now) {
+  const t = now / 1000;
+  if (!ep && now > next) { newEpisode(t); kidA.g.style.display = kidB.g.style.display = ""; }
+  if (ep) {
+    const e = t - ep.t0, IN = 1.6, TH = 1.1, play = ep.throws * TH, OUT = 1.6;
+    if (e < IN) {
+      const p = e / IN;
+      place(kidA, -12 + (ep.aX + 12) * p, 1, true, t); place(kidB, 212 - (212 - ep.bX) * p, -1, true, t);
+    } else if (e < IN + play) {
+      place(kidA, ep.aX, 1, false, t); place(kidB, ep.bX, -1, false, t);
+      const i = Math.floor((e - IN) / TH), q = ((e - IN) % TH) / TH, from = i % 2 ? kidB : kidA, to = i % 2 ? kidA : kidB;
+      from.arm.setAttribute("transform", "translate(1.5,-9.5) rotate(" + (q < 0.2 ? -60 : 40) + ")");
+      (i % 2 ? kidA : kidB).arm.setAttribute("transform", "translate(1.5,-9.5) rotate(40)");
+      if (q > 0.15 && q < 0.75) {
+        const p = (q - 0.15) / 0.6, x = from.x + (to.x - from.x) * p, y = GROUND - 12 - Math.sin(p * Math.PI) * 18;
+        ball.setAttribute("cx", x); ball.setAttribute("cy", y); ball.setAttribute("opacity", 1); splat.setAttribute("opacity", 0);
+      } else if (q >= 0.75) {
+        ball.setAttribute("opacity", 0);
+        splat.setAttribute("cx", to.x); splat.setAttribute("cy", GROUND - 13); splat.setAttribute("r", 2 + (q - 0.75) * 12); splat.setAttribute("opacity", (1 - (q - 0.75) * 4).toFixed(2));
+        to.inner.setAttribute("transform", "translate(" + (-2 * Math.sin((q - 0.75) * 40)).toFixed(2) + ",0)");
+      } else { ball.setAttribute("opacity", 0); to.inner.removeAttribute("transform"); }
+    } else if (e < IN + play + OUT) {
+      ball.setAttribute("opacity", 0); splat.setAttribute("opacity", 0);
+      const p = (e - IN - play) / OUT;
+      place(kidA, ep.aX - (ep.aX + 14) * p, -1, true, t); place(kidB, ep.bX + (214 - ep.bX) * p, 1, true, t);
+    } else {
+      ep = null; next = now + 6000 + Math.random() * 8000; kidA.g.style.display = kidB.g.style.display = "none";
+    }
+  }
+  requestAnimationFrame(kidFrame);
+}
+if (!calm) requestAnimationFrame(kidFrame);
+
+// ---------- Packing checklist (saved in this browser only) ----------
+const LIST = [
+  ["Oblečení ven", [["Zimní bunda"], ["Oteplováky nebo lyžařské kalhoty"], ["Čepice a nákrčník nebo šála"], ["Rukavice", "radši 2 páry, po koulovačce budou mokré"], ["Nepromokavé zimní boty"], ["Termoprádlo"], ["Teplé ponožky", "víc párů"]]],
+  ["Na chalupu", [["Přezůvky nebo bačkory"], ["Tepláky a mikina"], ["Pyžamo"], ["Spodní prádlo na 3 dny"], ["Náhradní oblečení", "pro děti víc kusů"]]],
+  ["Spaní", [["Spacák"], ["Polštářek"], ["Plyšák na usínání (hlavně Franky, aby se večer nepočůral)"]]],
+  ["Hygiena a zdraví", [["Kartáček a pasta"], ["Ručník"], ["Mýdlo a šampon"], ["Krém na ruce a na rty", "kvůli mrazu"], ["Léky, které berete, a náplasti"], ["Kapesníky"], ["Kartičky pojišťovny"]]],
+  ["Ven a na bojovku", [["Čelovka a náhradní baterie"], ["Boby nebo sáňky"], ["Termoska"], ["Malý batůžek"]]],
+  ["Ostatní", [["Nabíječka a powerbanka"], ["Svačina a pití na cestu"], ["Karty nebo deskovka"], ["Něco dobrého pro tátovy"]]]
+];
+const KEY = "apalucha-sbalit-v1";
+let done = new Set(store.get(KEY, []));
+const total = LIST.reduce((n, g) => n + g[1].length, 0);
+$("groups").innerHTML = LIST.map((g, gi) => '<div class="group"><h3>' + g[0] + '</h3>' + g[1].map((it, ii) => {
+  const id = "c" + gi + "-" + ii;
+  return '<label><input type="checkbox" id="' + id + '"' + (done.has(id) ? " checked" : "") + '><span></span><em>' + it[0] + (it[1] ? '<small>' + it[1] + '</small>' : "") + '</em></label>';
+}).join("") + '</div>').join("");
+function packProgress() {
+  const n = [...done].filter(id => $(id)).length;
+  $("pcount").textContent = n === total ? "Všechno sbaleno!" : n + " z " + total + " sbaleno";
+  $("pbar").style.width = (n / total * 100) + "%";
+}
+$("groups").addEventListener("change", e => {
+  const id = e.target.id; e.target.checked ? done.add(id) : done.delete(id);
+  store.set(KEY, [...done]); packProgress();
+});
+let armed = 0;
+$("reset").addEventListener("click", () => {
+  if (Date.now() - armed > 4000) { armed = Date.now(); $("resetnote").textContent = "Klepni ještě jednou a všechno se odškrtne."; return; }
+  done.clear(); store.set(KEY, []); document.querySelectorAll("#groups input").forEach(i => i.checked = false);
+  $("resetnote").textContent = ""; armed = 0; packProgress();
+});
+packProgress();
+addEventListener("claude:export", e => e.detail?.setRows?.("#groups", LIST.flatMap((g, gi) => g[1].map((it, ii) => ({ Skupina: g[0], Věc: it[0], Poznámka: it[1] || "", Sbaleno: done.has("c" + gi + "-" + ii) ? "ano" : "ne" })))));
+
+// ---------- Game: Koulovačka ----------
+const gc = $("game"), gx = gc.getContext("2d");
+let W = 0, H = 0, U = 0;
+const G = { on: false, score: 0, end: 0, holes: [], balls: [], splats: [], texts: [], spawn: 0, best: store.get("apalucha-rekord", 0) };
+$("best").textContent = G.best;
+function sizeGame() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = gc.clientWidth; H = Math.max(260, Math.min(400, Math.round(W * 0.56)));
+  gc.style.height = H + "px"; gc.width = W * dpr; gc.height = H * dpr; gx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  U = Math.min(W / 6, 90);
+  const xs = W < 520 ? [0.2, 0.5, 0.8, 0.35, 0.65] : [0.12, 0.31, 0.5, 0.69, 0.88];
+  const ys = W < 520 ? [0.58, 0.58, 0.58, 0.9, 0.9] : [0.62, 0.86, 0.62, 0.86, 0.62];
+  G.holes = xs.map((x, i) => ({ x: x * W, y: ys[i] * H, who: null, up: 0, t0: 0, life: 0, hit: 0 }));
+  if (!G.on) drawGame(performance.now());
+}
+new ResizeObserver(sizeGame).observe(gc);
+const rnd = (a, b) => a + Math.random() * (b - a);
+function head(h) { return { x: h.x, y: h.y - h.up * U * 0.62, r: U * (h.who === "kid" ? 0.26 : 0.32) }; }
+function drawPerson(h) {
+  const { x, y, r } = head(h), kid = h.who === "kid";
+  gx.fillStyle = kid ? "#4A90C8" : "#3F6B58"; gx.beginPath(); gx.ellipse(x, y + r * 1.9, r * 1.35, r * 1.1, 0, 0, 7); gx.fill();
+  gx.fillStyle = "#F1C9A5"; gx.beginPath(); gx.arc(x, y, r, 0, 7); gx.fill();
+  if (!kid) { gx.fillStyle = "#6B4A2E"; gx.beginPath(); gx.ellipse(x, y + r * 0.55, r * 0.8, r * 0.5, 0, 0, Math.PI); gx.fill(); }
+  gx.fillStyle = kid ? "#F2B33D" : "#E8705A"; gx.beginPath(); gx.moveTo(x - r * 1.05, y - r * 0.15); gx.quadraticCurveTo(x, y - r * 2.1, x + r * 1.05, y - r * 0.15); gx.fill();
+  gx.fillStyle = "#fff"; gx.beginPath(); gx.arc(x, y - r * 1.45, r * 0.28, 0, 7); gx.fill();
+  gx.fillStyle = "#1E2A24"; gx.beginPath(); gx.arc(x - r * 0.35, y - r * 0.05, r * 0.1, 0, 7); gx.arc(x + r * 0.35, y - r * 0.05, r * 0.1, 0, 7); gx.fill();
+  if (h.hit) { gx.fillStyle = "rgba(255,255,255,.92)"; gx.beginPath(); gx.arc(x + r * 0.2, y + r * 0.1, r * 0.75, 0, 7); gx.fill(); }
+}
+function drawGame(now) {
+  gx.fillStyle = "#1E3A2F"; gx.fillRect(0, 0, W, H);
+  gx.fillStyle = "#2F5A48";
+  for (let i = 0; i < 7; i++) { const x = (i + 0.5) * W / 7, b = H * 0.42; gx.beginPath(); gx.moveTo(x - U * 0.4, b); gx.lineTo(x, b - U * 1.1); gx.lineTo(x + U * 0.4, b); gx.fill(); }
+  gx.fillStyle = "#F4F2EA"; gx.fillRect(0, H * 0.42, W, H);
+  const order = [...G.holes].sort((a, b) => a.y - b.y);
+  for (const h of order) {
+    if (h.who && h.up > 0) drawPerson(h);
+    gx.fillStyle = "#E3E9EC"; gx.beginPath(); gx.ellipse(h.x, h.y + U * 0.18, U * 0.95, U * 0.5, 0, Math.PI, 0); gx.fill();
+    gx.fillStyle = "#F4F2EA"; gx.beginPath(); gx.ellipse(h.x, h.y + U * 0.25, U * 0.95, U * 0.42, 0, 0, 7); gx.fill();
+  }
+  gx.fillStyle = "#fff"; gx.strokeStyle = "#C9D6DC"; gx.lineWidth = 1.5;
+  for (const b of G.balls) { const p = Math.min(1, (now - b.t0) / 170); const x = W / 2 + (b.x - W / 2) * p, y = H + 10 + (b.y - H - 10) * p - Math.sin(p * Math.PI) * 30; gx.beginPath(); gx.arc(x, y, U * 0.12 * (1.4 - p * 0.6), 0, 7); gx.fill(); gx.stroke(); }
+  for (const s of G.splats) { const a = 1 - (now - s.t0) / 500; gx.globalAlpha = Math.max(0, a); gx.beginPath(); for (let k = 0; k < 6; k++) { const ang = k * 1.05; gx.moveTo(s.x, s.y); gx.arc(s.x + Math.cos(ang) * U * 0.12, s.y + Math.sin(ang) * U * 0.12, U * 0.08, 0, 7); } gx.arc(s.x, s.y, U * 0.12, 0, 7); gx.fill(); gx.globalAlpha = 1; }
+  gx.textAlign = "center"; gx.font = "600 " + Math.round(U * 0.3) + "px Fredoka, sans-serif";
+  for (const t of G.texts) { const a = 1 - (now - t.t0) / 800; gx.globalAlpha = Math.max(0, a); gx.fillStyle = t.c; gx.fillText(t.s, t.x, t.y - (1 - a) * 30); gx.globalAlpha = 1; }
+}
+function gameFrame(now) {
+  if (!G.on) return;
+  const left = Math.max(0, G.end - now);
+  $("time").textContent = Math.ceil(left / 1000);
+  const speed = 1 - 0.35 * (1 - left / 30000);
+  if (now > G.spawn) {
+    const free = G.holes.filter(h => !h.who);
+    if (free.length) { const h = free[Math.floor(Math.random() * free.length)]; h.who = Math.random() < 0.22 ? "kid" : "dad"; h.t0 = now; h.life = rnd(900, 1400) * speed; h.hit = 0; }
+    G.spawn = now + rnd(450, 800) * speed;
+  }
+  for (const h of G.holes) {
+    if (!h.who) continue;
+    const e = now - h.t0, end = h.hit ? h.hit + 350 : h.t0 + h.life;
+    h.up = now > end ? Math.max(0, 1 - (now - end) / 150) : Math.min(1, e / 150);
+    if (now > end + 150) { h.who = null; h.up = 0; h.hit = 0; }
+  }
+  G.balls = G.balls.filter(b => {
+    if (now - b.t0 < 170) return true;
+    let hitOne = null;
+    for (const h of G.holes) { if (!h.who || h.hit || h.up < 0.5) continue; const c = head(h); if ((b.x - c.x) ** 2 + (b.y - c.y) ** 2 < (c.r * 1.25) ** 2) hitOne = h; }
+    if (hitOne) {
+      hitOne.hit = now; const c = head(hitOne);
+      if (hitOne.who === "dad") { G.score++; G.texts.push({ s: "+1", x: c.x, y: c.y - c.r * 1.6, t0: now, c: "#1E3A2F" }); }
+      else { G.score = Math.max(0, G.score - 1); G.texts.push({ s: "Děti ne!", x: c.x, y: c.y - c.r * 1.6, t0: now, c: "#C2412B" }); }
+      $("score").textContent = G.score;
+    } else G.splats.push({ x: b.x, y: b.y, t0: now });
+    return false;
+  });
+  G.splats = G.splats.filter(s => now - s.t0 < 500); G.texts = G.texts.filter(t => now - t.t0 < 800);
+  drawGame(now);
+  if (left <= 0) return finish();
+  requestAnimationFrame(gameFrame);
+}
+function finish() {
+  G.on = false; G.holes.forEach(h => { h.who = null; h.up = 0; });
+  const rec = G.score > G.best; if (rec) { G.best = G.score; store.set("apalucha-rekord", G.best); $("best").textContent = G.best; }
+  $("otitle").textContent = G.score + " " + plural(G.score, "trefa", "trefy", "trefených tátů");
+  $("otext").textContent = rec ? "Nový rekord! Na chalupě to vyzkoušej naostro." : G.score >= 15 ? "Tátové se budou mít na pozoru." : "Chce to ještě trénink. Zkus to znovu.";
+  $("start").textContent = "Hrát znovu"; $("over").hidden = false; drawGame(performance.now()); $("start").focus();
+}
+$("start").addEventListener("click", () => {
+  const now = performance.now();
+  Object.assign(G, { on: true, score: 0, end: now + 30000, balls: [], splats: [], texts: [], spawn: now + 400 });
+  G.holes.forEach(h => { h.who = null; h.up = 0; h.hit = 0; });
+  $("score").textContent = 0; $("over").hidden = true; requestAnimationFrame(gameFrame);
+});
+gc.addEventListener("pointerdown", e => {
+  if (!G.on) return;
+  const r = gc.getBoundingClientRect();
+  G.balls.push({ x: e.clientX - r.left, y: e.clientY - r.top, t0: performance.now() });
+});
+}
+</script>
+</body>
+</html>
